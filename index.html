@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Evolução de Peso • Modo Escuro</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Chart.js + annotation plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrap">
+    <header class="header glass">
+      <div class="title">
+        <span class="dot"></span>
+        <h1>📊 Evolução do Peso</h1>
+      </div>
+      <small class="subtitle">Envie um arquivo <code>.csv</code> com colunas <code>data,peso</code> • O primeiro dia será marcado como <em>“Início da dieta”</em></small>
+      <div class="actions">
+        <input type="file" id="fileInput" accept=".csv" hidden />
+        <button id="btnUpload" class="btn">📁 Carregar CSV</button>
+        <span id="fileName" class="file-name muted">Nenhum arquivo selecionado</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel glass">
+        <canvas id="pesoChart" height="120"></canvas>
+      </section>
+
+      <aside class="stats glass">
+        <h2>📌 Estatísticas</h2>
+        <div class="stat">
+          <span>Peso inicial</span><strong id="pesoInicial">--</strong>
+        </div>
+        <div class="stat">
+          <span>Peso atual</span><strong id="pesoAtual">--</strong>
+        </div>
+        <div class="stat">
+          <span>Total perdido</span><strong id="pesoPerdido">--</strong>
+        </div>
+        <div class="stat">
+          <span>Dias de dieta</span><strong id="diasDieta">--</strong>
+        </div>
+        <div class="divider"></div>
+        <div class="muted">
+          <p><strong>Dicas</strong></p>
+          <p>• CSV pode usar <code>,</code> ou <code>;</code> como separador</p>
+          <p>• Datas aceitas: <code>AAAA-MM-DD</code> ou <code>DD/MM/AAAA</code></p>
+        </div>
+        <div id="erro" class="error hidden"></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <small>Feito com ❤️ em modo escuro • Chart.js</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
